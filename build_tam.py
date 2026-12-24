@@ -11,7 +11,7 @@ F=lambda **k: Font(**{"name":FN,"size":11,"color":INK,**k}); BLUE=F(color="0000F
 BAND=PatternFill("solid",fgColor="E9EEF5"); HEAD=PatternFill("solid",fgColor=NAVY)
 line=Border(bottom=Side(style="thin",color="DDE3EA")); top=Border(top=Side(style="thin",color=NAVY))
 N,P1,P2,P0='#,##0','0.0%','0.00%','0%'
-wb=Workbook(); T=wb.active; T.title="TAM"; I=wb.create_sheet("Inputs")
+wb=Workbook(); T=wb.active; T.title="TAM"; M=wb.create_sheet("Management case"); I=wb.create_sheet("Inputs")
 def put(ws,a,v,font=None,nf=None,al=None,fill=None,b=None,wrap=False):
     c=ws[a]; c.value=v; c.font=font or F(); c.alignment=Alignment(horizontal=al,vertical="center",wrap_text=wrap)
     if nf: c.number_format=nf
@@ -127,7 +127,42 @@ T.conditional_formatting.add(f"D48:{z}50",CellIsRule(operator="greaterThan",form
 put(T,"B52","Shaded = more than the whole market. 2025 is actual (cancer tests estimated), 2026 is Q4 guidance x 4, and growth starts in 2027.",F(size=10,color=MUTE))
 T.column_dimensions["A"].width=2; T.column_dimensions["B"].width=36; T.column_dimensions["C"].width=14
 for c in col.values(): T.column_dimensions[c].width=10.5
-for ws in (T,I):
+# ---------------------------------------------------------------- Management case
+SOLVE=PatternFill("solid",fgColor="FCE4D6")
+put(M,"B2","What you have to believe for management's $12.5B",F(size=16,bold=True,color=NAVY))
+put(M,"B3","Blue = CareDx's slides. Shaded = what those numbers force you to assume. US, one year.",F(size=10,color=MUTE))
+for c,h in zip("BCDE",(None,"Management","Medicare today",None)): put(M,f"{c}5",h,F(bold=True,color=WHITE),None,"right",HEAD)
+def msec(r,t):
+    for c in "BCDE": M[f"{c}{r}"].fill=BAND
+    put(M,f"B{r}",t,F(bold=True,color=NAVY),None,None,BAND)
+def mrw(r,t,m,d,nf,note=None,inp=False,solve=False,bold=False,b=line):
+    put(M,f"B{r}",t,F(bold=bold),None,None,None,b)
+    put(M,f"C{r}",m,F(bold=bold or solve,color="0000FF" if inp else INK),nf,"right",SOLVE if solve else None,b)
+    put(M,f"D{r}",d,F(bold=bold),nf,"right",None,b); c=put(M,f"E{r}",note,F(size=10,color=MUTE,bold=False),None,None,None,b); c.alignment=Alignment(horizontal="left",indent=1,vertical="center")
+msec(6,"Transplant tests")
+mrw(7,"Americans living with a transplant",400000,"=C7",N,"Every organ, livers included",True)
+mrw(8,"Tests each, a year","=C10*10^6/C9/C7","=TAM!E23/D7","0.0",'="One every "&TEXT(52/C8,"0")&" weeks, for life"',solve=True)
+mrw(9,"Price per test ($)","=D9","=TAM!E35*10^6/TAM!E23",N,'="Full Medicare price. CareDx collects about $"&TEXT(TAM!E42,"#,##0")')
+mrw(10,"Market ($M)",6000,"=TAM!E35",N,None,True,bold=True,b=top)
+msec(12,"Cancer follow-up tests")
+mrw(13,"New HPV throat and anal cancers a year","=D13","=TAM!E16+TAM!E17",N)
+mrw(14,"Tests for each patient","=C16*10^6/C15/C13","=TAM!E26/D13","0.0",'=TEXT(C14/D14,"0.0")&" times what Medicare covers"',solve=True)
+mrw(15,"Price per test ($)","=D15","=TAM!E32",N)
+mrw(16,"Market ($M)",1500,"=TAM!E36",N,None,True,bold=True,b=top)
+msec(18,"Cancer diagnosis tests")
+mrw(19,"New HPV throat and anal cancers a year","=D19","=D13",N)
+mrw(20,"Tests for each cancer found","=C22*10^6/C21/C19",0,'0.0;-0.0;"-"',"Not covered yet",solve=True)
+mrw(21,"Price per test ($)","=D21","=TAM!E32",N)
+mrw(22,"Market ($M)",3000,"=D19*D20*D21/10^6",'#,##0;-#,##0;"-"',None,True,bold=True,b=top)
+msec(24,"Everything else ($M)")
+mrw(25,"Cell therapy and blood cancers",1000,None,N,"No math on the slide",True)
+mrw(26,"Software and patient services",1000,None,N,"No math on the slide",True)
+mrw(28,"Total ($M)","=C10+C16+C22+C25+C26","=D10+D16+D22",N,'="Tests only, management\'s is "&TEXT((C10+C16+C22)/D28,"0.0")&" times bigger"',bold=True,b=top)
+put(M,"B30","CareDx shows totals, not its math, so the shaded cells are worked backwards from them. Medicare today = the 2026 column of the TAM sheet.",F(size=10,color=MUTE))
+put(M,"B31",'="Cancer follow-up: "&TEXT(C16*10^6/C15/(C13+14800),"0")&" tests, not "&TEXT(C14,"0")&", if CareDx also counts the 14,800 gynecologic cancers a year (CDC). It only plans those tests (p.13)."',F(size=10,color=MUTE))
+put(M,"B32","Sources: CareDx Q1 2026 deck, pp.13, 18 and 20 (\"more than $12 billion\" is also in its July 2026 release). The 400,000 is from its 2024 investor day, p.15.",F(size=10,color=MUTE))
+for c,w in zip("ABCDE",(2,40,15,16,46)): M.column_dimensions[c].width=w
+for ws in (T,M,I):
     ws.sheet_view.showGridLines=False; ws.page_setup.orientation="landscape"; ws.page_setup.fitToWidth=1; ws.page_setup.fitToHeight=1; ws.sheet_properties.pageSetUpPr.fitToPage=True
     for r in range(5,53):
         if ws.row_dimensions[r].height is None: ws.row_dimensions[r].height=17

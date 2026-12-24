@@ -5,7 +5,7 @@ Two small models of CareDx (CDNA), as of 24 December 2026:
 1. **How many tests can be sold?** US transplant rejection tests (kidney, heart, lung) and HPV cancer tests (NavDx), at the schedule Medicare covers.
 2. **What does the share price need?** The revenue growth that makes $82.67 a fair price, and the share of that market it takes.
 
-Open [`CareDx-TAM.xlsx`](CareDx-TAM.xlsx) first. It is one page plus an inputs page. Blue cells are inputs: type over them and everything else follows.
+Open [`CareDx-TAM.xlsx`](CareDx-TAM.xlsx) first. `TAM` is the model, `Management case` compares it with CareDx's own market figure, and `Inputs` holds the data and links. Blue cells are inputs: type over them and everything else follows.
 
 ## Result
 
@@ -23,6 +23,20 @@ At $82.67, revenue has to grow about **23% a year for ten years**, from $512M to
 | **Share of the market in dollars** | **11%** | **15%** | **28%** | **44%** | **69%** |
 
 The share in dollars is lower because CareDx collects about $1,550 per transplant test, while Medicare's price is $2,753 or more. Many tests are paid at less, or not at all.
+
+## CareDx's own figure: $12.5B
+
+CareDx puts its market at [$12.5B](https://s21.q4cdn.com/505754850/files/doc_financials/2026/q1/Q1-26-Earnings-Presentation.pdf) (Q1 2026 deck, pages 18 and 20), or ["more than $12 billion"](https://www.sec.gov/Archives/edgar/data/1217234/000121723426000038/naveris-pressrelease.htm) in its July 2026 press release. It does not show the calculation. The `Management case` sheet works backwards from those totals, at full Medicare prices, to the tests they would take.
+
+| 2026 | CareDx ($M) | Medicare's schedule ($M) | Tests CareDx's figure takes | Tests on Medicare's schedule |
+|---|---:|---:|---|---|
+| Transplant tests | 6,000 | 2,306 | 4.6 a year for life, for 400,000 patients | 1.8 a year on average |
+| Cancer follow-up tests | 1,500 | 523 | 31 per patient | 11 per patient |
+| Cancer diagnosis tests | 3,000 | 0 | 63 per cancer found | Not covered |
+| **All tests** | **10,500** | **2,829** | | |
+| Cell therapy, blood cancers, software, patient services | 2,000 | Not modelled | | |
+
+The cancer rows count throat and anal cancers, the two Medicare covers. If CareDx also counts gynecologic cancers, where it only plans to offer the test, follow-up comes to 20 tests per patient.
 
 ## Price growth is set high on purpose
 

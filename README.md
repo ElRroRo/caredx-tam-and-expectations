@@ -62,7 +62,7 @@ It counts every covered test for every patient, whoever sells it. Real use is we
 ## What to be careful with
 
 - These are judgments, not facts: the 20% margin, patient growth, tests in years four and five, and how often rejection is suspected.
-- The 23% is applied to each product. CareDx also sells lab products and software, which would have to grow just as fast.
+- The 23% is applied to each product. CareDx also has a transplant pharmacy and software business (about $20M of revenue in Q3 2026), which would have to grow just as fast.
 - NavDx's 2025 test count is an estimate from revenue. Heart and lung transplants for 2025 are estimates.
 - New uses that Medicare does not cover today are left out. They would make the market bigger.
 
